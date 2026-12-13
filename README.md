@@ -13,13 +13,13 @@ Dikembangkan khusus untuk kompetisi **Trunodjoyo Creative Competition (TCC Vibe 
 
 ---
 
-## 🤖 English Summary
+## English Summary
 
 REFOUND is an AI-powered lost-and-found system built for the Trunojoyo Creative Competition (TCC) 2026, live at [refound.vercel.app](https://refound.vercel.app). It helps a laboratory community match lost and found items using Gemini embeddings, Supabase pgvector semantic search, and semantic claim verification. The platform is built with Next.js, React, TypeScript, Gemini, and Supabase.
 
 ---
 
-##🤖 Konsep & Arsitektur AI Matching
+## Konsep & Arsitektur AI Matching
 
 REFOUND mengintegrasikan **Google AI Studio (Gemini API - Free Tier)** dan **Supabase pgvector** dalam arsitektur 3-Layer Pipeline:
 
