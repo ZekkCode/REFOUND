@@ -182,7 +182,7 @@ export default function HalamanPengajuanKlaim({ params }: { params: Promise<{ id
                     ?
                   </div>
                   <span className="text-xs sm:text-sm font-medium leading-relaxed text-slate-100">
-                    "{kandidat.pertanyaan_verifikasi}"
+                    &ldquo;{kandidat.pertanyaan_verifikasi}&rdquo;
                   </span>
                 </div>
 

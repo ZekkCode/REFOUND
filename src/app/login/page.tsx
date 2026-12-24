@@ -26,13 +26,10 @@ export default function UserLoginPage() {
 
   // Tangkap error query param jika dialihkan kembali dari OAuth callback yang ditolak
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const urlError = params.get('error');
-      if (urlError) {
-        setErrorMsg(decodeURIComponent(urlError));
-      }
-    }
+    const urlError = new URLSearchParams(window.location.search).get('error');
+    if (!urlError) return;
+    const frame = requestAnimationFrame(() => setErrorMsg(urlError));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const handleLoginGoogle = async () => {

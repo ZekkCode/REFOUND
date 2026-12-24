@@ -62,7 +62,7 @@ export async function PATCH(request: Request) {
     const { data: authData } = await supabaseKlien.auth.getUser();
 
     if (authData?.user) {
-      const payload: any = {};
+      const payload: { nomor_telepon?: string; nama?: string } = {};
       if (body.telepon !== undefined) payload.nomor_telepon = body.telepon;
       if (body.nama !== undefined) payload.nama = body.nama;
 

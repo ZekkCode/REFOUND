@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import type { BarisKecocokan } from '@/pustaka/alur-kerja/tipe-baris';
 import { supabaseKlien } from '@/pustaka/supabase/klien';
 
 const fallbackMatchKandidat = [
@@ -34,7 +35,7 @@ export async function GET() {
       .order('skor_akhir', { ascending: false });
 
     if (!error && dbData && dbData.length > 0) {
-      const dataTerformat = dbData.map((item: any) => ({
+      const dataTerformat = (dbData as BarisKecocokan[]).map((item) => ({
         id: item.id,
         lost_report_id: item.id_laporan_kehilangan,
         found_report_id: item.id_laporan_penemuan,

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import type { BarisLaporan } from '@/pustaka/alur-kerja/tipe-baris';
 import { supabaseKlien } from '@/pustaka/supabase/klien';
 import { verifikasiAdminLab } from '@/pustaka/supabase/auth';
 
@@ -45,7 +46,7 @@ export async function GET(request: Request) {
       .order('dibuat_pada', { ascending: false });
 
     if (!error && dbData && dbData.length > 0) {
-      const dataTerformat = dbData.map((item: any) => ({
+      const dataTerformat = (dbData as BarisLaporan[]).map((item) => ({
         id: item.id,
         type: 'found',
         category: item.kategori,

@@ -59,7 +59,7 @@ export default function HalamanPencocokanAI() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [notif, setNotif] = useState<string | null>(null);
-  const [ignoredIds, setIgnoredIds] = useState<any[]>([]);
+  const [ignoredIds, setIgnoredIds] = useState<MatchCandidate['id'][]>([]);
   const [retryTrigger, setRetryTrigger] = useState(0);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function HalamanPencocokanAI() {
     cekStatusKecocokan();
   }, [retryTrigger]);
 
-  const handleIgnore = (id: any) => {
+  const handleIgnore = (id: MatchCandidate['id']) => {
     setIgnoredIds((prev) => [...prev, id]);
     setNotif('Barang telah ditandai sebagai bukan milik Anda.');
     setTimeout(() => {
