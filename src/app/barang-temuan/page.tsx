@@ -6,13 +6,26 @@ import Image from 'next/image';
 import SidebarMahasiswa from '@/komponen/SidebarMahasiswa';
 import TopbarMahasiswa from '@/komponen/TopbarMahasiswa';
 
+type UrutanKatalog = 'terbaru' | 'terlama' | 'nama' | 'zona';
+
+interface ItemKatalog {
+  id: string;
+  title: string;
+  zona: string;
+  kategori: string;
+  tags: string[];
+  image: string;
+  hasImage: boolean;
+  created_at?: string;
+}
+
 export default function HalamanBarangTemuan() {
   const [kataKunci, setKataKunci] = useState('');
   const [filterKategori, setFilterKategori] = useState('Semua');
-  const [urutkan, setUrutkan] = useState<'terbaru' | 'terlama' | 'nama' | 'zona'>('terbaru');
+  const [urutkan, setUrutkan] = useState<UrutanKatalog>('terbaru');
   const [loading, setLoading] = useState(true);
 
-  const [daftarSemuaTemuan, setDaftarSemuaTemuan] = useState<any[]>([
+  const [daftarSemuaTemuan, setDaftarSemuaTemuan] = useState<ItemKatalog[]>([
     {
       id: 'item-1',
       title: 'Laptop Hitam 14"',
@@ -145,7 +158,7 @@ export default function HalamanBarangTemuan() {
               <div className="flex items-center gap-2 shrink-0">
                 <select
                   value={urutkan}
-                  onChange={(e) => setUrutkan(e.target.value as any)}
+                  onChange={(e) => setUrutkan(e.target.value as UrutanKatalog)}
                   className="w-full sm:w-auto px-3 py-2 bg-slate-50 border border-slate-200 text-[#0B1633] text-xs font-medium rounded-xl outline-none focus:border-[#12A99A] cursor-pointer"
                 >
                   <option value="terbaru">Terbaru</option>

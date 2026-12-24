@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { BarisLaporan } from '@/pustaka/alur-kerja/tipe-baris';
 import { supabaseKlien } from '@/pustaka/supabase/klien';
 
 export interface ItemBarangTemuanPublik {
@@ -91,7 +92,7 @@ export async function GET(request: NextRequest) {
     const { data: dbData, error } = await query;
 
     if (!error && dbData && dbData.length > 0) {
-      let hasilSupabase: ItemBarangTemuanPublik[] = dbData.map((item: any) => {
+      let hasilSupabase: ItemBarangTemuanPublik[] = (dbData as BarisLaporan[]).map((item) => {
         const lines = (item.deskripsi_publik || '').split('\n');
         const namaBaris = lines.find((l: string) => l.startsWith('Nama Barang: '))?.replace('Nama Barang: ', '') || item.kategori;
         return {

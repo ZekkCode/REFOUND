@@ -23,8 +23,9 @@ export async function POST(request: Request) {
         .eq('id', body.id_pencocokan)
         .single();
 
-      if (matchData && (matchData as any).rahasia_temuan?.catatan_rahasia) {
-        catatanRahasiaAdmin = (matchData as any).rahasia_temuan.catatan_rahasia;
+      const rahasia = (matchData as { rahasia_temuan?: { catatan_rahasia?: string } | null } | null)?.rahasia_temuan;
+      if (rahasia?.catatan_rahasia) {
+        catatanRahasiaAdmin = rahasia.catatan_rahasia;
       }
     } catch (e) {
       console.warn('Gagal membaca rahasia temuan Supabase, menggunakan data verifikasi default', e);

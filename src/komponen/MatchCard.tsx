@@ -13,7 +13,7 @@ interface MatchCardProps {
   time: string;
   reasons: string[];
   image: string;
-  onIgnore: (id: any) => void;
+  onIgnore: (id: string | number) => void;
 }
 
 export default function MatchCard({

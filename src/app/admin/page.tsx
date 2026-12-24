@@ -4,8 +4,14 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import SidebarAdmin from '@/komponen/SidebarAdmin';
 
+interface DashboardData {
+  stats: { total_inventory: number; pending_claims: number; successful_returns: number };
+  verificationQueue: { id: string; item_name: string; claim_id: string }[];
+  activityLog: { id: string; tipe: string; judul: string; deskripsi: string; waktu: string; pelaku?: string }[];
+}
+
 export default function AdminOverviewDashboardPage() {
-  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [retryTrigger, setRetryTrigger] = useState(0);
@@ -167,7 +173,7 @@ export default function AdminOverviewDashboardPage() {
                     Tidak ada antrean verifikasi klaim aktif.
                   </div>
                 ) : (
-                  verificationQueue.map((item: any) => (
+                  verificationQueue.map((item) => (
                     <div key={item.id} className="flex items-center justify-between gap-4 p-4 border border-slate-100 hover:border-slate-200 rounded-2xl transition-all">
                       <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center text-slate-400 shrink-0">
@@ -216,7 +222,7 @@ export default function AdminOverviewDashboardPage() {
                     Belum ada log aktivitas.
                   </div>
                 ) : (
-                  activityLog.map((log: any) => {
+                  activityLog.map((log) => {
                     const isReturned = log.tipe === 'item_returned';
                     const isNewItem = log.tipe === 'new_item';
 

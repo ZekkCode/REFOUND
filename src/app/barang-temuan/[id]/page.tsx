@@ -6,9 +6,22 @@ import Image from 'next/image';
 import SidebarMahasiswa from '@/komponen/SidebarMahasiswa';
 import TopbarMahasiswa from '@/komponen/TopbarMahasiswa';
 
+/** Sama dengan data dari /api/barang-temuan/[id]. */
+interface DetailTemuan {
+  id: string;
+  title: string;
+  zona: string;
+  kategori: string;
+  deskripsi: string;
+  tags: string[];
+  image: string;
+  status: string;
+  waktu_penemuan: string;
+}
+
 export default function DetailBarangTemuanPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [itemDetail, setItemDetail] = useState<any>(null);
+  const [itemDetail, setItemDetail] = useState<DetailTemuan | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,8 +79,8 @@ export default function DetailBarangTemuanPage({ params }: { params: Promise<{ i
                   {/* Item Image with Fallback */}
                   <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-100">
                     <Image
-                      src={itemDetail.url_foto || '/hero_illustration.png'}
-                      alt={itemDetail.nama_barang}
+                      src={itemDetail.image || '/hero_illustration.png'}
+                      alt={itemDetail.title}
                       fill
                       className="object-cover"
                       unoptimized
@@ -77,7 +90,7 @@ export default function DetailBarangTemuanPage({ params }: { params: Promise<{ i
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-0.5 text-[10px] font-semibold uppercase bg-emerald-50 text-[#10B981] border border-emerald-200/60 rounded-full">
-                        {itemDetail.status_penyimpanan}
+                        {itemDetail.status === 'disimpan_admin' ? 'Disimpan di Lab' : 'Aktif'}
                       </span>
                       <span className="text-slate-400 font-mono text-[10px]">
                         ID: {itemDetail.id}
@@ -85,11 +98,11 @@ export default function DetailBarangTemuanPage({ params }: { params: Promise<{ i
                     </div>
 
                     <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0B1633]">
-                      {itemDetail.nama_barang}
+                      {itemDetail.title}
                     </h1>
 
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                      {itemDetail.deskripsi_publik}
+                      {itemDetail.deskripsi}
                     </p>
                   </div>
 
@@ -100,16 +113,16 @@ export default function DetailBarangTemuanPage({ params }: { params: Promise<{ i
                       <p className="font-semibold text-[#0B1633]">{itemDetail.kategori}</p>
                     </div>
                     <div className="p-3 bg-slate-50 rounded-xl space-y-0.5">
-                      <span className="text-[10px] font-semibold text-slate-400 uppercase">Warna</span>
-                      <p className="font-semibold text-[#0B1633]">{itemDetail.warna_dominan}</p>
+                      <span className="text-[10px] font-semibold text-slate-400 uppercase">Ciri</span>
+                      <p className="font-semibold text-[#0B1633]">{itemDetail.tags.join(', ')}</p>
                     </div>
                     <div className="p-3 bg-slate-50 rounded-xl space-y-0.5">
                       <span className="text-[10px] font-semibold text-slate-400 uppercase">Lokasi Penemuan</span>
-                      <p className="font-semibold text-[#0B1633]">{itemDetail.lokasi_penemuan}</p>
+                      <p className="font-semibold text-[#0B1633]">{itemDetail.zona}</p>
                     </div>
                     <div className="p-3 bg-slate-50 rounded-xl space-y-0.5">
                       <span className="text-[10px] font-semibold text-slate-400 uppercase">Waktu Ditemukan</span>
-                      <p className="font-semibold text-[#0B1633]">{itemDetail.waktu_kejadian}</p>
+                      <p className="font-semibold text-[#0B1633]">{itemDetail.waktu_penemuan}</p>
                     </div>
                   </div>
                 </div>

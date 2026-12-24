@@ -71,7 +71,10 @@ export async function geminiGenerateContent(
 
   const url = `${GEMINI_API_BASE}/models/${model}:generateContent?key=${apiKey}`;
 
-  const bodyPayload: any = {
+  const bodyPayload: {
+    contents: { parts: { text: string }[] }[];
+    generationConfig: { temperature: number; maxOutputTokens: number; responseMimeType?: string };
+  } = {
     contents: [
       {
         parts: [{ text: prompt }],

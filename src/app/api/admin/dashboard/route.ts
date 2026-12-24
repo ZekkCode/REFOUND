@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import type { BarisKlaim, BarisLaporan } from '@/pustaka/alur-kerja/tipe-baris';
 import { supabaseKlien } from '@/pustaka/supabase/klien';
 
 export async function GET() {
@@ -80,7 +81,7 @@ export async function GET() {
       successful_returns: successfulReturns || 0,
     };
 
-    const formattedQueue = dbClaims ? dbClaims.map((item: any) => {
+    const formattedQueue = dbClaims ? (dbClaims as unknown as BarisKlaim[]).map((item) => {
       const lap = item.kecocokan?.laporan_penemuan;
       return {
         id: item.id,
@@ -91,14 +92,14 @@ export async function GET() {
       };
     }) : [];
 
-    const formattedReports = dbReports ? dbReports.map((item: any) => ({
+    const formattedReports = dbReports ? (dbReports as BarisLaporan[]).map((item) => ({
       id: item.id,
       title: item.deskripsi_publik?.split('\n')[0].replace('Nama Barang: ', '') || item.kategori,
       tipe: item.tipe,
       waktu: item.waktu_kejadian,
     })) : [];
 
-    const formattedHandovers = dbHandovers ? dbHandovers.map((item: any) => {
+    const formattedHandovers = dbHandovers ? (dbHandovers as unknown as BarisKlaim[]).map((item) => {
       const lap = item.kecocokan?.laporan_penemuan;
       return {
         id: item.id,

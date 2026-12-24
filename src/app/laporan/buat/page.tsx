@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import SidebarMahasiswa from '@/komponen/SidebarMahasiswa';
 import TopbarMahasiswa from '@/komponen/TopbarMahasiswa';
 import FormLaporBaru from '@/komponen/FormLaporBaru';
