@@ -101,7 +101,7 @@ REFOUND menerapkan **AI Adapter Pattern** dengan ketahanan tingkat tinggi (*grac
 
 ## 🎨 Palet Warna & Panduan Desain
 
-Mengikuti panduan desain resmi [AGENTS.md](file:///e:/Hackhaton/TCC2026/refound-app/AGENTS.md):
+Mengikuti panduan desain resmi [AGENTS.md](AGENTS.md):
 
 - 🔵 **Primary (Navy)** - `#0B1633` → Heading, navigasi, teks penting
 - 🟢 **Accent (Teal)** - `#12A99A` → Tombol CTA, active state
@@ -143,7 +143,7 @@ Mengikuti panduan desain resmi [AGENTS.md](file:///e:/Hackhaton/TCC2026/refound-
 ```bash
 # 1. Clone repositori
 git clone https://github.com/ZekkCode/REFOUND.git
-cd REFOUND/refound-app
+cd REFOUND
 
 # 2. Install dependensi
 npm install
@@ -163,7 +163,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 
 1. Buka [Supabase Dashboard](https://database.new) dan buat project baru.
 2. Buka tab **SQL Editor**.
-3. Jalankan skrip [supabase/schema.sql](file:///e:/Hackhaton/TCC2026/refound-app/supabase/schema.sql) untuk membuat:
+3. Jalankan skrip [supabase/schema.sql](supabase/schema.sql) untuk membuat:
    - Ekstensi `vector` (pgvector 768 dimensi untuk Gemini).
    - Tipe enum (`tipe_laporan`, `status_laporan`, `status_klaim`, `tipe_notifikasi`).
    - Tabel master zona, laporan, foto, rahasia temuan, vektor embedding, kecocokan, klaim, notifikasi, dan riwayat status.
@@ -206,14 +206,14 @@ Aplikasi ini telah dikonfigurasi untuk **Auto-Deploy di Vercel** setiap kali ada
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `AI_PROVIDER` (Set `gemini` untuk live API atau `mock` untuk fallback offline)
 - `GEMINI_API_KEY` (Kunci gratis dari Google AI Studio)
-- `NEXT_PUBLIC_APP_URL` (`https://refound-app.vercel.app`)
+- `NEXT_PUBLIC_APP_URL` (`https://refound.vercel.app`)
 
 ---
 
 ## 🛠️ Struktur Direktori
 
 ```text
-refound-app/
+REFOUND/
 ├── .github/
 │   └── workflows/ci.yml    # GitHub Actions Automated Build & Lint Check
 ├── public/                 # Aset statis & logo
